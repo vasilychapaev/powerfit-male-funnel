@@ -1,0 +1,1245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#7d8bf6">
+<title>PowerFit — Seated Fitness for Men</title>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{height:100%;-webkit-text-size-adjust:100%}
+body{font-family:-apple-system,BlinkMacSystemFont,'Inter','Segoe UI',Roboto,sans-serif;min-height:100%;background:#e8e8ec;-webkit-font-smoothing:antialiased;overscroll-behavior:none}
+:root{--p:#7d8bf6;--pl:#f0effe;--k:#0a0a0a;--w:#fff;--bg:#f5f5f7;--gt:#90918e;--gb:#e5e5ea;--gr:#4abb84;--rd:#ff3932;--mw:430px;--pad:24px;--r:16px;--bh:56px}
+#app{max-width:var(--mw);margin:0 auto;min-height:100dvh;background:var(--w);position:relative;overflow-x:hidden}
+#pwrap{position:fixed;top:0;left:50%;transform:translateX(-50%);width:100%;max-width:var(--mw);height:3px;background:#f3f4f7;z-index:200}
+#pb{height:100%;background:var(--k);transition:width .4s ease;width:1%}
+.screen{display:none;min-height:100dvh;flex-direction:column}
+.screen.active{display:flex;animation:si .3s ease both}
+.screen.bk{animation:sb .3s ease both}
+@keyframes si{from{opacity:0;transform:translateX(22px)}to{opacity:1;transform:translateX(0)}}
+@keyframes sb{from{opacity:0;transform:translateX(-22px)}to{opacity:1;transform:translateX(0)}}
+.sh{display:flex;align-items:center;padding:16px var(--pad) 0;min-height:52px;padding-top:calc(16px + env(safe-area-inset-top,0px))}
+.bk-btn{background:none;border:none;cursor:pointer;padding:8px;margin-left:-8px;display:flex;align-items:center;color:var(--k);border-radius:50%;font-size:20px;line-height:1;-webkit-tap-highlight-color:transparent}
+.bk-btn:active{background:var(--bg)}
+.sb{flex:1;padding:20px var(--pad) 16px;display:flex;flex-direction:column}
+.sf{padding:8px var(--pad) calc(24px + env(safe-area-inset-bottom,0px))}
+.ttl{font-size:26px;font-weight:800;line-height:1.25;color:var(--k);letter-spacing:-.5px;margin-bottom:6px}
+.ttl-sm{font-size:22px;font-weight:800;line-height:1.3;color:var(--k);letter-spacing:-.3px;margin-bottom:6px}
+.dsc{font-size:15px;color:var(--gt);line-height:1.55;margin-bottom:20px}
+.hint{font-size:13px;color:var(--gt);text-align:center;margin-top:10px;line-height:1.4}
+.opts{display:flex;flex-direction:column;gap:10px;margin-bottom:20px;flex:1}
+.opts.g2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.opt{display:flex;align-items:center;gap:12px;padding:14px 16px;border-radius:var(--r);border:2px solid var(--gb);background:var(--w);cursor:pointer;transition:border-color .15s,background .15s;width:100%;font-size:15px;font-weight:500;color:var(--k);text-align:left;line-height:1.3;-webkit-tap-highlight-color:transparent}
+.opt:active{transform:scale(.98)}
+.opt.sel{border-color:var(--p);background:var(--pl)}
+.oi{font-size:22px;flex-shrink:0;width:32px;text-align:center}
+.ot{flex:1}
+.os{font-size:13px;color:var(--gt);font-weight:400;margin-top:2px}
+.oc{width:22px;height:22px;border-radius:50%;border:2px solid var(--gb);flex-shrink:0;display:flex;align-items:center;justify-content:center;transition:all .15s}
+.opt.sel .oc{background:var(--p);border-color:var(--p);color:#fff;font-size:11px;font-weight:800}
+.opt.grid-o{flex-direction:column;align-items:center;text-align:center;padding:16px 8px 12px;gap:8px;justify-content:center}
+.opt.grid-o .oi{width:auto;font-size:36px}
+.opt.grid-o .ot{font-size:14px;font-weight:600}
+.btn{display:flex;align-items:center;justify-content:center;width:100%;height:var(--bh);border:none;border-radius:50px;font-size:17px;font-weight:700;cursor:pointer;letter-spacing:-.2px;transition:opacity .15s,transform .1s;-webkit-tap-highlight-color:transparent}
+.btn:active{opacity:.85;transform:scale(.99)}
+.btn-dk{background:var(--k);color:var(--w)}
+.btn-p{background:var(--p);color:var(--w)}
+.btn-ol{background:transparent;color:var(--gt);border:2px solid var(--gb);font-weight:500;font-size:15px}
+.hero-dk{background:linear-gradient(160deg,#0f1117 0%,#1a1f35 60%,#252d4a 100%);padding:52px var(--pad) 40px;color:var(--w);position:relative;overflow:hidden}
+.hero-p{background:linear-gradient(135deg,#667eea 0%,#7d8bf6 50%,#a18dfa 100%);padding:40px var(--pad) 36px;color:var(--w)}
+.hero-dk2{background:linear-gradient(135deg,#0f1117 0%,#1c2340 100%);padding:36px var(--pad) 32px;color:var(--w)}
+.badge-row{display:flex;align-items:center;gap:8px;margin-bottom:16px;flex-wrap:wrap}
+.badge{background:rgba(255,255,255,.15);border-radius:50px;padding:6px 12px;font-size:13px;font-weight:600;color:#fff;display:flex;align-items:center;gap:4px}
+.badge-dk{background:var(--bg);border-radius:50px;padding:6px 12px;font-size:13px;font-weight:600;color:var(--k);display:flex;align-items:center;gap:4px}
+.ic{background:var(--bg);border-radius:var(--r);padding:16px;margin-bottom:12px}
+.ic-icon{font-size:24px;margin-bottom:8px}
+.ic-t{font-size:15px;font-weight:700;color:var(--k);margin-bottom:4px}
+.ic-d{font-size:14px;color:var(--gt);line-height:1.5}
+.cl{list-style:none;display:flex;flex-direction:column;gap:12px}
+.cl li{display:flex;align-items:flex-start;gap:10px;font-size:15px;color:var(--k);line-height:1.4}
+.cl li::before{content:'✓';background:var(--p);color:#fff;width:20px;height:20px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;flex-shrink:0;margin-top:1px}
+.tc{background:var(--bg);border-radius:20px;padding:20px;margin:12px 0}
+.ta{width:52px;height:52px;border-radius:50%;background:linear-gradient(135deg,var(--p),#667eea);display:flex;align-items:center;justify-content:center;font-size:22px;margin-bottom:10px}
+.tn{font-size:15px;font-weight:700;color:var(--k)}
+.tm{font-size:13px;color:var(--gt);margin-bottom:10px}
+.tt{font-size:15px;color:var(--k);line-height:1.6;font-style:italic}
+.stars{color:#ffc837;font-size:16px;margin-top:8px}
+.hbox{background:var(--pl);border-left:3px solid var(--p);border-radius:0 var(--r) var(--r) 0;padding:14px 16px;margin:16px 0;font-size:15px;font-weight:500;color:var(--k);line-height:1.5}
+.stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:16px 0}
+.stat-c{background:var(--bg);border-radius:var(--r);padding:14px}
+.stat-l{font-size:12px;color:var(--gt);font-weight:500;margin-bottom:4px}
+.stat-v{font-size:20px;font-weight:800;color:var(--k)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px;flex:1;align-content:flex-start}
+.chip{padding:12px 16px;border-radius:50px;border:2px solid var(--gb);background:var(--w);font-size:14px;font-weight:500;color:var(--k);cursor:pointer;transition:all .15s;display:flex;align-items:center;gap:6px;-webkit-tap-highlight-color:transparent}
+.chip.sel{border-color:var(--p);background:var(--p);color:#fff}
+.num-w{display:flex;align-items:center;justify-content:center;gap:20px;margin:24px 0}
+.nm-btn{width:52px;height:52px;border-radius:50%;border:2px solid var(--gb);background:var(--w);cursor:pointer;font-size:26px;font-weight:300;display:flex;align-items:center;justify-content:center;color:var(--k);transition:all .15s;-webkit-tap-highlight-color:transparent}
+.nm-btn:active{background:var(--bg)}
+.nm-d{text-align:center;min-width:120px}
+.nm-v{font-size:52px;font-weight:800;color:var(--k);line-height:1}
+.nm-u{font-size:16px;color:var(--gt);margin-top:4px}
+.ut{display:flex;background:var(--bg);border-radius:50px;padding:4px;width:fit-content;margin:0 auto 24px}
+.ub{padding:8px 22px;border-radius:50px;border:none;background:transparent;font-size:15px;font-weight:600;color:var(--gt);cursor:pointer;transition:all .2s}
+.ub.on{background:var(--w);color:var(--k);box-shadow:0 2px 8px rgba(0,0,0,.1)}
+.em-in{width:100%;padding:16px;border-radius:var(--r);border:2px solid var(--gb);font-size:16px;color:var(--k);background:var(--w);transition:border-color .2s;outline:none;font-family:inherit}
+.em-in:focus{border-color:var(--p)}
+.ps{display:flex;flex-direction:column;gap:14px;margin-bottom:32px}
+.psi{display:flex;align-items:center;gap:12px}
+.psd{width:22px;height:22px;border-radius:50%;border:2px solid var(--gb);flex-shrink:0;position:relative;transition:all .3s;display:flex;align-items:center;justify-content:center}
+.psd.dn{background:var(--gr);border-color:var(--gr)}
+.psd.dn::after{content:'✓';font-size:11px;color:#fff;font-weight:800}
+.psd.ac{border-color:var(--p);animation:pls .9s ease infinite}
+@keyframes pls{0%,100%{box-shadow:0 0 0 0 rgba(125,139,246,.4)}50%{box-shadow:0 0 0 6px rgba(125,139,246,0)}}
+.psl{font-size:15px;font-weight:500;color:var(--k)}
+.psl.dn{color:var(--gt)}
+.plan-c{border:2px solid var(--gb);border-radius:20px;padding:16px 18px;margin-bottom:10px;cursor:pointer;position:relative;transition:all .15s;display:flex;align-items:center;gap:12px;-webkit-tap-highlight-color:transparent}
+.plan-c.sel{border-color:var(--p);background:var(--pl)}
+.plan-r{width:22px;height:22px;border-radius:50%;border:2px solid var(--gb);flex-shrink:0;transition:all .15s;display:flex;align-items:center;justify-content:center}
+.plan-c.sel .plan-r{background:var(--p);border-color:var(--p)}
+.plan-r::after{content:'';width:8px;height:8px;background:#fff;border-radius:50%;display:none}
+.plan-c.sel .plan-r::after{display:block}
+.plan-i{flex:1}
+.plan-n{font-size:15px;font-weight:700;color:var(--k)}
+.plan-p{font-size:13px;color:var(--gt)}
+.plan-px{text-align:right}
+.plan-pd{font-size:12px;color:var(--gt);font-weight:600}
+.plan-t{font-size:22px;font-weight:800;color:var(--k)}
+.plan-o{font-size:12px;color:var(--gt);text-decoration:line-through}
+.plan-b{position:absolute;top:-10px;right:16px;background:var(--p);color:#fff;font-size:11px;font-weight:700;padding:3px 10px;border-radius:50px;letter-spacing:.2px}
+.gb2{display:flex;align-items:center;gap:10px;background:var(--bg);border-radius:var(--r);padding:14px;margin:14px 0}
+.gb2-i{font-size:28px}
+.gb2-t{font-size:13px;color:var(--gt);line-height:1.4}
+.gb2-n{font-size:14px;font-weight:700;color:var(--k);margin-bottom:2px}
+.fi{display:flex;flex-direction:column;gap:10px;margin:14px 0}
+.fi-item{display:flex;align-items:center;gap:10px;font-size:15px;color:var(--k)}
+.fi-ic{font-size:20px;flex-shrink:0}
+.lt{font-size:11px;color:var(--gt);text-align:center;line-height:1.5;margin-top:12px;padding:0 8px}
+.big-num{text-align:center;margin:24px 0}
+.big-num .n{font-size:72px;font-weight:900;color:var(--p);line-height:1}
+.big-num .u{font-size:16px;color:var(--gt);margin-top:4px}
+.chart-w{background:var(--bg);border-radius:20px;padding:20px;margin:16px 0}
+.chart-bars{display:flex;align-items:flex-end;gap:5px;height:90px;margin-bottom:6px}
+.cb{flex:1;border-radius:4px 4px 0 0;transition:height .6s ease}
+.cb.now{background:var(--gb)}
+.cb.goal{background:var(--p)}
+.chart-lbs{display:flex;gap:5px}
+.clb{flex:1;text-align:center;font-size:10px;color:var(--gt);font-weight:500}
+.res-tag{display:inline-flex;align-items:center;gap:6px;background:var(--pl);color:var(--p);font-size:14px;font-weight:700;padding:6px 14px;border-radius:50px;margin-bottom:12px}
+.hl{height:1px;background:var(--gb);margin:16px 0}
+.logo{font-size:18px;font-weight:900;letter-spacing:-.5px;color:var(--w)}
+.logo span{color:rgba(255,255,255,.6)}
+.wm-stat{background:rgba(255,255,255,.12);border-radius:var(--r);padding:14px;margin-bottom:10px}
+.wm-stat-v{font-size:28px;font-weight:800;color:#fff}
+.wm-stat-l{font-size:13px;color:rgba(255,255,255,.7)}
+.scale-wrap{display:flex;flex-direction:column;gap:8px;flex:1}
+.sc-o{display:flex;align-items:center;gap:12px;padding:14px 16px;border-radius:var(--r);border:2px solid var(--gb);background:var(--w);cursor:pointer;transition:all .15s;-webkit-tap-highlight-color:transparent}
+.sc-o.sel{border-color:var(--p);background:var(--pl)}
+.sc-dot{width:14px;height:14px;border-radius:50%;background:var(--gb);flex-shrink:0;transition:all .15s}
+.sc-o.sel .sc-dot{background:var(--p)}
+.sc-l{font-size:15px;font-weight:500;flex:1;color:var(--k)}
+.sc-e{font-size:20px}
+</style>
+</head>
+<body>
+<div id="pwrap"><div id="pb"></div></div>
+<div id="app">
+
+<!-- ══ S1: WELCOME ══ -->
+<div class="screen active" id="s-welcome">
+  <div class="hero-dk" style="flex:1;display:flex;flex-direction:column;justify-content:flex-end;min-height:100dvh">
+    <div style="position:absolute;top:20px;right:16px;opacity:.08">
+      <svg width="200" height="200" viewBox="0 0 200 200"><circle cx="100" cy="100" r="90" stroke="white" stroke-width="1.5" fill="none"/><circle cx="100" cy="100" r="60" stroke="white" stroke-width="1.5" fill="none"/><circle cx="100" cy="100" r="30" stroke="white" stroke-width="1.5" fill="none"/></svg>
+    </div>
+    <div style="text-align:center;margin-bottom:16px">
+      <svg width="220" height="200" viewBox="0 0 220 200" fill="none">
+        <!-- Desk -->
+        <rect x="20" y="120" width="180" height="8" rx="4" fill="#3d4270"/>
+        <rect x="30" y="128" width="8" height="40" rx="4" fill="#2d3260"/>
+        <rect x="182" y="128" width="8" height="40" rx="4" fill="#2d3260"/>
+        <!-- Chair seat -->
+        <rect x="70" y="130" width="80" height="10" rx="5" fill="#4a4f7a"/>
+        <!-- Chair back -->
+        <rect x="75" y="95" width="70" height="38" rx="8" fill="#4a4f7a"/>
+        <!-- Chair legs -->
+        <rect x="72" y="140" width="6" height="35" rx="3" fill="#3d4270"/>
+        <rect x="142" y="140" width="6" height="35" rx="3" fill="#3d4270"/>
+        <rect x="66" y="168" width="20" height="5" rx="2" fill="#3d4270"/>
+        <rect x="134" y="168" width="20" height="5" rx="2" fill="#3d4270"/>
+        <!-- Man: legs -->
+        <rect x="92" y="118" width="14" height="28" rx="7" fill="#2d3260"/>
+        <rect x="114" y="118" width="14" height="28" rx="7" fill="#2d3260"/>
+        <ellipse cx="99" cy="148" rx="11" ry="5" fill="#1a1a2e"/>
+        <ellipse cx="121" cy="148" rx="11" ry="5" fill="#1a1a2e"/>
+        <!-- Man: torso -->
+        <rect x="85" y="78" width="50" height="44" rx="12" fill="#7d8bf6"/>
+        <!-- Man: head -->
+        <ellipse cx="110" cy="60" rx="18" ry="20" fill="#f5d0a9"/>
+        <!-- Man: hair -->
+        <ellipse cx="110" cy="42" rx="18" ry="9" fill="#2d2d2d"/>
+        <!-- Man: arms raised (exercising) -->
+        <path d="M85 88 Q62 76 55 62" stroke="#f5d0a9" stroke-width="9" stroke-linecap="round" fill="none"/>
+        <path d="M135 88 Q158 76 165 62" stroke="#f5d0a9" stroke-width="9" stroke-linecap="round" fill="none"/>
+        <circle cx="54" cy="60" r="8" fill="#f5d0a9"/>
+        <circle cx="166" cy="60" r="8" fill="#f5d0a9"/>
+        <!-- Laptop on desk -->
+        <rect x="78" y="108" width="64" height="4" rx="2" fill="#5a5f8a" opacity=".6"/>
+        <rect x="84" y="90" width="52" height="32" rx="4" fill="#1a1f35" opacity=".7"/>
+        <rect x="87" y="93" width="46" height="26" rx="2" fill="#667eea" opacity=".4"/>
+      </svg>
+    </div>
+    <div style="padding:0 var(--pad) 32px">
+      <div class="logo" style="margin-bottom:16px">Power<span>Fit</span></div>
+      <div class="badge-row">
+        <div class="badge">⭐ 4.8 Rating</div>
+        <div class="badge">👥 500K+ Men</div>
+      </div>
+      <h1 style="font-size:32px;font-weight:900;color:#fff;line-height:1.15;letter-spacing:-1px;margin-bottom:12px">Get Fit Without<br>Leaving Your Chair</h1>
+      <p style="font-size:15px;color:rgba(255,255,255,.72);line-height:1.6;margin-bottom:28px">A personalized seated fitness plan built for men who want real results — no gym, no excuses.</p>
+      <button class="btn btn-p" onclick="goNext()" style="font-size:18px;margin-bottom:12px">Get My Free Plan →</button>
+      <p style="font-size:12px;color:rgba(255,255,255,.45);text-align:center">Takes 2 minutes · No gym needed · Built for your body</p>
+    </div>
+  </div>
+</div>
+
+<!-- ══ S2: SOLUTION (warmup) ══ -->
+<div class="screen" id="s-solution">
+  <div class="hero-p">
+    <div class="sh" style="padding:0;margin-bottom:20px">
+      <button class="bk-btn" onclick="goBack()" style="color:#fff">‹</button>
+    </div>
+    <h2 style="font-size:28px;font-weight:900;color:#fff;line-height:1.2;letter-spacing:-.5px;margin-bottom:10px">Built for the Modern Man</h2>
+    <p style="font-size:15px;color:rgba(255,255,255,.8);line-height:1.6">Desk workers, busy dads, and men who want real results — without spending hours at the gym.</p>
+  </div>
+  <div class="sb" style="padding-top:24px">
+    <ul class="cl" style="margin-bottom:24px">
+      <li>No gym membership or equipment needed</li>
+      <li>Seated cardio and resistance exercises for all fitness levels</li>
+      <li>Burn fat, build core strength, improve posture</li>
+      <li>Sessions as short as 10 minutes — fits any schedule</li>
+      <li>Designed by fitness experts for men 25–65</li>
+    </ul>
+    <div class="hbox">💡 92% of PowerFit users see visible results in the first 4 weeks.</div>
+  </div>
+  <div class="sf"><button class="btn btn-dk" onclick="goNext()">Continue</button></div>
+</div>
+
+<!-- ══ S3: SOCIAL PROOF (warmup) ══ -->
+<div class="screen" id="s-social-proof">
+  <div class="sh"><button class="bk-btn" onclick="goBack()">‹</button></div>
+  <div class="sb">
+    <div style="text-align:center;margin-bottom:24px">
+      <div style="font-size:56px;margin-bottom:8px">🏆</div>
+      <h2 class="ttl" style="text-align:center">Join 500,000+<br>Men Who've Transformed</h2>
+      <p class="dsc" style="text-align:center">Real men. Real results. No gimmicks.</p>
+    </div>
+    <div class="stat-grid" style="margin-bottom:16px">
+      <div class="stat-c"><div class="stat-l">Avg. weight lost</div><div class="stat-v">18 lbs</div></div>
+      <div class="stat-c"><div class="stat-l">In first 8 weeks</div><div class="stat-v">4 wks</div></div>
+      <div class="stat-c"><div class="stat-l">User satisfaction</div><div class="stat-v">96%</div></div>
+      <div class="stat-c"><div class="stat-l">App Store rating</div><div class="stat-v">4.8 ⭐</div></div>
+    </div>
+    <div class="hbox">🔥 Men using PowerFit report increased energy, better posture, and reduced back pain within the first 2 weeks.</div>
+  </div>
+  <div class="sf"><button class="btn btn-dk" onclick="goNext()">That's What I Want</button></div>
+</div>
+
+<!-- ══ S4: AGE GROUP (question) ══ -->
+<div class="screen" id="s-age-group">
+  <div class="sh"><button class="bk-btn" onclick="goBack()">‹</button></div>
+  <div class="sb">
+    <h2 class="ttl">What is your age?</h2>
+    <p class="dsc">We personalize your plan based on your age and metabolism.</p>
+    <div class="opts">
+      <button class="opt" onclick="pickSingle(this,'age-group')"><span class="oi">🧑</span><span class="ot">18 – 29</span><span class="oc"></span></button>
+      <button class="opt" onclick="pickSingle(this,'age-group')"><span class="oi">👨</span><span class="ot">30 – 39</span><span class="oc"></span></button>
+      <button class="opt" onclick="pickSingle(this,'age-group')"><span class="oi">👨‍💼</span><span class="ot">40 – 49</span><span class="oc"></span></button>
+      <button class="opt" onclick="pickSingle(this,'age-group')"><span class="oi">🧔</span><span class="ot">50 – 59</span><span class="oc"></span></button>
+      <button class="opt" onclick="pickSingle(this,'age-group')"><span class="oi">👴</span><span class="ot">60+</span><span class="oc"></span></button>
+    </div>
+  </div>
+</div>
+
+<!-- ══ S5: PHYSICAL BUILD (question) ══ -->
+<div class="screen" id="s-physical-build">
+  <div class="sh"><button class="bk-btn" onclick="goBack()">‹</button></div>
+  <div class="sb">
+    <h2 class="ttl">What best describes your current build?</h2>
+    <p class="dsc">We'll adapt the intensity and focus of your plan.</p>
+    <div class="opts g2" style="flex:1">
+      <button class="opt grid-o" onclick="pickSingle(this,'build')">
+        <span class="oi">
+          <svg width="48" height="80" viewBox="0 0 48 80"><ellipse cx="24" cy="10" rx="9" ry="9" fill="#7d8bf6"/><path d="M17 22 Q10 24 10 32 L10 52 Q10 56 14 56 L20 56 L20 46 L28 46 L28 56 L34 56 Q38 56 38 52 L38 32 Q38 24 31 22 Z" fill="#7d8bf6"/><rect x="10" y="56" width="10" height="20" rx="5" fill="#5a6fd6"/><rect x="28" y="56" width="10" height="20" rx="5" fill="#5a6fd6"/></svg>
+        </span>
+        <span class="ot">Slim &amp; Lean</span>
+      </button>
+      <button class="opt grid-o" onclick="pickSingle(this,'build')">
+        <span class="oi">
+          <svg width="52" height="80" viewBox="0 0 52 80"><ellipse cx="26" cy="10" rx="10" ry="10" fill="#7d8bf6"/><path d="M15 22 Q7 25 7 34 L7 54 Q7 58 12 58 L19 58 L19 48 L33 48 L33 58 L40 58 Q45 58 45 54 L45 34 Q45 25 37 22 Z" fill="#7d8bf6"/><ellipse cx="26" cy="44" rx="9" ry="6" fill="#6070c0" opacity=".5"/><rect x="9" y="58" width="11" height="19" rx="5" fill="#5a6fd6"/><rect x="32" y="58" width="11" height="19" rx="5" fill="#5a6fd6"/></svg>
+        </span>
+        <span class="ot">Average</span>
+      </button>
+      <button class="opt grid-o" onclick="pickSingle(this,'build')">
+        <span class="oi">
+          <svg width="60" height="80" viewBox="0 0 60 80"><ellipse cx="30" cy="10" rx="11" ry="11" fill="#7d8bf6"/><path d="M14 22 Q5 26 5 36 L5 57 Q5 62 11 62 L20 62 L20 50 L40 50 L40 62 L49 62 Q55 62 55 57 L55 36 Q55 26 46 22 Z" fill="#7d8bf6"/><ellipse cx="30" cy="46" rx="14" ry="9" fill="#6070c0" opacity=".55"/><rect x="8" y="62" width="13" height="17" rx="6" fill="#5a6fd6"/><rect x="39" y="62" width="13" height="17" rx="6" fill="#5a6fd6"/></svg>
+        </span>
+        <span class="ot">Carrying Extra</span>
+      </button>
+      <button class="opt grid-o" onclick="pickSingle(this,'build')">
+        <span class="oi">
+          <svg width="56" height="80" viewBox="0 0 56 80"><ellipse cx="28" cy="10" rx="10" ry="10" fill="#7d8bf6"/><path d="M10 22 Q4 26 4 34 L4 54 Q4 58 9 58 L17 58 L17 48 L39 48 L39 58 L47 58 Q52 58 52 54 L52 34 Q52 26 46 22 Z" fill="#7d8bf6"/><path d="M4 34 Q2 40 4 44" stroke="#5a6fd6" stroke-width="4" stroke-linecap="round" fill="none"/><path d="M52 34 Q54 40 52 44" stroke="#5a6fd6" stroke-width="4" stroke-linecap="round" fill="none"/><rect x="10" y="58" width="12" height="19" rx="6" fill="#5a6fd6"/><rect x="34" y="58" width="12" height="19" rx="6" fill="#5a6fd6"/></svg>
+        </span>
+        <span class="ot">Athletic</span>
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- ══ S6: BODY GOAL (question) ══ -->
+<div class="screen" id="s-body-goal">
+  <div class="sh"><button class="bk-btn" onclick="goBack()">‹</button></div>
+  <div class="sb">
+    <h2 class="ttl">What is your primary fitness goal?</h2>
+    <p class="dsc">Your plan will be built around this goal.</p>
+    <div class="opts">
+      <button class="opt" onclick="pickSingle(this,'goal')"><span class="oi">🔥</span><span class="ot"><div>Burn belly fat</div><div class="os">Lose weight and slim down</div></span><span class="oc"></span></button>
+      <button class="opt" onclick="pickSingle(this,'goal')"><span class="oi">💪</span><span class="ot"><div>Build strength</div><div class="os">Gain muscle and tone up</div></span><span class="oc"></span></button>
+      <button class="opt" onclick="pickSingle(this,'goal')"><span class="oi">⚡</span><span class="ot"><div>Boost energy</div><div class="os">Feel less tired, more focused</div></span><span class="oc"></span></button>
+      <button class="opt" onclick="pickSingle(this,'goal')"><span class="oi">🧘</span><span class="ot"><div>Improve posture &amp; flexibility</div><div class="os">Reduce back pain from sitting</div></span><span class="oc"></span></button>
+    </div>
+  </div>
+</div>
+
+<!-- ══ S7: TARGET ZONE (question) ══ -->
+<div class="screen" id="s-target-zone">
+  <div class="sh"><button class="bk-btn" onclick="goBack()">‹</button></div>
+  <div class="sb">
+    <h2 class="ttl">Choose your target zone</h2>
+    <p class="dsc">Your program will focus extra attention here.</p>
+    <div class="opts">
+      <button class="opt" onclick="pickSingle(this,'zone')"><span class="oi">🎯</span><span class="ot">Belly &amp; Core</span><span class="oc"></span></button>
+      <button class="opt" onclick="pickSingle(this,'zone')"><span class="oi">🔙</span><span class="ot">Back &amp; Posture</span><span class="oc"></span></button>
+      <button class="opt" onclick="pickSingle(this,'zone')"><span class="oi">💪</span><span class="ot">Chest &amp; Shoulders</span><span class="oc"></span></button>
+      <button class="opt" onclick="pickSingle(this,'zone')"><span class="oi">🦵</span><span class="ot">Legs &amp; Glutes</span><span class="oc"></span></button>
+      <button class="opt" onclick="pickSingle(this,'zone')"><span class="oi">🌐</span><span class="ot">Full Body</span><span class="oc"></span></button>
+    </div>
+  </div>
+</div>
+
+<!-- ══ S8: FEEL STRONGER (warmup) ══ -->
+<div class="screen" id="s-feel-stronger">
+  <div class="sh"><button class="bk-btn" onclick="goBack()">‹</button></div>
+  <div class="sb">
+    <div style="font-size:48px;margin-bottom:16px">🪑</div>
+    <h2 class="ttl">Sitting all day is draining your body</h2>
+    <p class="dsc" style="margin-bottom:20px">The average office worker sits for over 9 hours a day. This weakens your core, tightens your hips, and silently sabotages your metabolism.</p>
+    <div class="ic"><div class="ic-icon">⚠️</div><div class="ic-t">The Desk Worker's Trap</div><div class="ic-d">Prolonged sitting reduces calorie burn by up to 60% compared to standing, increases waist circumference, and raises cortisol (stress hormone) levels.</div></div>
+    <div class="ic"><div class="ic-icon">✅</div><div class="ic-t">The PowerFit Solution</div><div class="ic-d">Short, targeted seated workouts that activate your muscles throughout the day — rebuilding what sitting breaks down.</div></div>
+  </div>
+  <div class="sf"><button class="btn btn-dk" onclick="goNext()">I'm Ready to Change</button></div>
+</div>
+
+<!-- ══ S9: BEST SHAPE (question) ══ -->
+<div class="screen" id="s-best-shape">
+  <div class="sh"><button class="bk-btn" onclick="goBack()">‹</button></div>
+  <div class="sb">
+    <h2 class="ttl">When were you last in great shape?</h2>
+    <p class="dsc">This helps us set the right starting point for your plan.</p>
+    <div class="opts">
+      <button class="opt" onclick="pickSingle(this,'shape')"><span class="oi">🏃</span><span class="ot">I'm currently in decent shape</span><span class="oc"></span></button>
+      <button class="opt" onclick="pickSingle(this,'shape')"><span class="oi">📅</span><span class="ot">Less than 1 year ago</span><span class="oc"></span></button>
+      <button class="opt" onclick="pickSingle(this,'shape')"><span class="oi">🗓️</span><span class="ot">1 – 3 years ago</span><span class="oc"></span></button>
+      <button class="opt" onclick="pickSingle(this,'shape')"><span class="oi">⏳</span><span class="ot">3 – 5 years ago</span><span class="oc"></span></button>
+      <button class="opt" onclick="pickSingle(this,'shape')"><span class="oi">🤔</span><span class="ot">I don't remember / Never really was</span><span class="oc"></span></button>
+    </div>
+  </div>
+</div>
+
+<!-- ══ S10: WEIGHT FLUCTUATIONS (question) ══ -->
+<div class="screen" id="s-weight-fluctuations">
+  <div class="sh"><button class="bk-btn" onclick="goBack()">‹</button></div>
+  <div class="sb">
+    <h2 class="ttl">How would you describe your weight over time?</h2>
+    <p class="dsc">Understanding your pattern helps us set the right calorie targets.</p>
+    <div class="opts">
+      <button class="opt" onclick="pickSingle(this,'weight-p')"><span class="oi">📈</span><span class="ot">Steadily gaining weight over the years</span><span class="oc"></span></button>
+      <button class="opt" onclick="pickSingle(this,'weight-p')"><span class="oi">↕️</span><span class="ot">It fluctuates — I've tried diets before</span><span class="oc"></span></button>
+      <button class="opt" onclick="pickSingle(this,'weight-p')"><span class="oi">🪨</span><span class="ot">Stuck at the same weight despite trying</span><span class="oc"></span></button>
+      <button class="opt" onclick="pickSingle(this,'weight-p')"><span class="oi">✅</span><span class="ot">Relatively stable, just want to optimize</span><span class="oc"></span></button>
+    </div>
+  </div>
+</div>
+
+<!-- ══ S11: SMALL STEPS (warmup) ══ -->
+<div class="screen" id="s-small-steps">
+  <div class="sh"><button class="bk-btn" onclick="goBack()">‹</button></div>
+  <div class="sb" style="justify-content:center;text-align:center">
+    <div style="font-size:64px;margin-bottom:20px">🚀</div>
+    <h2 class="ttl" style="text-align:center;font-size:30px">Small daily actions create massive results</h2>
+    <p class="dsc" style="text-align:center;font-size:16px;margin-bottom:32px">You don't need to overhaul your life. Just 10–20 minutes a day with the right program is enough to transform your body.</p>
+    <div class="hbox" style="text-align:left">🎯 <strong>The science:</strong> Consistent low-intensity seated exercise burns as many calories per week as a traditional gym routine — without the time commitment or recovery days.</div>
+  </div>
+  <div class="sf"><button class="btn btn-dk" onclick="goNext()">Let's Build My Plan</button></div>
+</div>
+
+<!-- ══ S12: FITNESS EXPERIENCE (question) ══ -->
+<div class="screen" id="s-fitness-experience">
+  <div class="sh"><button class="bk-btn" onclick="goBack()">‹</button></div>
+  <div class="sb">
+    <h2 class="ttl">What's your fitness experience?</h2>
+    <p class="dsc">We'll calibrate the difficulty of your sessions.</p>
+    <div class="opts">
+      <button class="opt" onclick="pickSingle(this,'xp')"><span class="oi">🌱</span><span class="ot"><div>Complete beginner</div><div class="os">Haven't exercised in a long time</div></span><span class="oc"></span></button>
+      <button class="opt" onclick="pickSingle(this,'xp')"><span class="oi">🔄</span><span class="ot"><div>Getting back into it</div><div class="os">Used to exercise, lost the habit</div></span><span class="oc"></span></button>
+      <button class="opt" onclick="pickSingle(this,'xp')"><span class="oi">🏋️</span><span class="ot"><div>Occasionally active</div><div class="os">Light exercise a few times a month</div></span><span class="oc"></span></button>
+      <button class="opt" onclick="pickSingle(this,'xp')"><span class="oi">💪</span><span class="ot"><div>Regularly active</div><div class="os">Exercise 2–3 times per week</div></span><span class="oc"></span></button>
+    </div>
+  </div>
+</div>
+
+<!-- ══ S13: NO GYM (warmup) ══ -->
+<div class="screen" id="s-no-gym">
+  <div class="sh"><button class="bk-btn" onclick="goBack()">‹</button></div>
+  <div class="sb">
+    <div class="hbox" style="font-size:17px;font-weight:800;letter-spacing:-.2px">FORGET THE GYM MEMBERSHIP, MORNING RUNS, AND HEAVY WEIGHTS!</div>
+    <p class="dsc" style="font-size:15px;margin-top:8px">PowerFit works <em>with</em> your lifestyle — not against it. Every session is done seated, making it perfect for:</p>
+    <ul class="cl" style="margin-bottom:20px">
+      <li>Office workers with back and hip pain</li>
+      <li>Men who travel frequently for work</li>
+      <li>Busy dads with no time for the gym</li>
+      <li>Anyone returning after a long break</li>
+      <li>Men with joint issues or mobility limits</li>
+    </ul>
+    <div style="background:linear-gradient(135deg,#0f1117,#1a1f35);border-radius:20px;padding:20px;color:#fff">
+      <div style="font-size:22px;font-weight:800;margin-bottom:4px">Just your chair.</div>
+      <div style="font-size:14px;color:rgba(255,255,255,.7)">That's all you need to start burning fat and building strength today.</div>
+    </div>
+  </div>
+  <div class="sf"><button class="btn btn-dk" onclick="goNext()">Got It, Let's Go</button></div>
+</div>
+
+<!-- ══ S14: DISCOMFORT (question) ══ -->
+<div class="screen" id="s-discomfort">
+  <div class="sh"><button class="bk-btn" onclick="goBack()">‹</button></div>
+  <div class="sb">
+    <h2 class="ttl">Do you experience discomfort during physical activity?</h2>
+    <p class="dsc">We'll adapt your plan to avoid exercises that cause pain.</p>
+    <div class="opts">
+      <button class="opt" onclick="pickSingle(this,'disc')"><span class="oi">😣</span><span class="ot">Yes, often — it limits what I can do</span><span class="oc"></span></button>
+      <button class="opt" onclick="pickSingle(this,'disc')"><span class="oi">😐</span><span class="ot">Sometimes, depending on the exercise</span><span class="oc"></span></button>
+      <button class="opt" onclick="pickSingle(this,'disc')"><span class="oi">😊</span><span class="ot">Rarely — only after intense activity</span><span class="oc"></span></button>
+      <button class="opt" onclick="pickSingle(this,'disc')"><span class="oi">💪</span><span class="ot">Never — I feel fine during exercise</span><span class="oc"></span></button>
+    </div>
+  </div>
+</div>
+
+<!-- ══ S15: INJURIES (question) ══ -->
+<div class="screen" id="s-injuries">
+  <div class="sh"><button class="bk-btn" onclick="goBack()">‹</button></div>
+  <div class="sb">
+    <h2 class="ttl">Any injuries or physical limitations we should know about?</h2>
+    <p class="dsc">Select all that apply — we'll avoid movements that may aggravate these.</p>
+    <div class="chips" id="chips-injuries">
+      <button class="chip" onclick="pickMulti(this)">🔙 Lower back pain</button>
+      <button class="chip" onclick="pickMulti(this)">🦵 Knee issues</button>
+      <button class="chip" onclick="pickMulti(this)">💪 Shoulder problems</button>
+      <button class="chip" onclick="pickMulti(this)">🦶 Hip tightness</button>
+      <button class="chip" onclick="pickMulti(this)">❤️ Heart condition</button>
+      <button class="chip" onclick="pickMulti(this)">🩺 Recent surgery</button>
+      <button class="chip" onclick="pickMulti(this)">✅ None of the above</button>
+    </div>
+  </div>
+  <div class="sf"><button class="btn btn-dk" onclick="goNext()">Continue</button></div>
+</div>
+
+<!-- ══ S16: BODY SIGNALS (warmup) ══ -->
+<div class="screen" id="s-body-signals">
+  <div class="sh"><button class="bk-btn" onclick="goBack()">‹</button></div>
+  <div class="sb">
+    <div style="font-size:48px;margin-bottom:16px">🧠</div>
+    <h2 class="ttl">Your body's signals matter</h2>
+    <p class="dsc">Pain and discomfort are messages — not reasons to stop. PowerFit works within your limits and gradually builds your capacity over time.</p>
+    <div class="ic"><div class="ic-icon">📊</div><div class="ic-t">Adaptive Difficulty</div><div class="ic-d">Your plan automatically adjusts based on your feedback after each session. Harder when you're ready, lighter when you need it.</div></div>
+    <div class="ic"><div class="ic-icon">🩺</div><div class="ic-t">Low-Impact by Design</div><div class="ic-d">All exercises are seated and low-impact, making PowerFit safe for men with back pain, joint issues, and mobility limitations.</div></div>
+  </div>
+  <div class="sf"><button class="btn btn-dk" onclick="goNext()">That's Reassuring</button></div>
+</div>
+
+<!-- ══ S17: SCHEDULE (question) ══ -->
+<div class="screen" id="s-schedule">
+  <div class="sh"><button class="bk-btn" onclick="goBack()">‹</button></div>
+  <div class="sb">
+    <h2 class="ttl">What does your weekly schedule look like?</h2>
+    <p class="dsc">We'll fit your program around your real life — not the other way around.</p>
+    <div class="opts">
+      <button class="opt" onclick="pickSingle(this,'sched')"><span class="oi">🔥</span><span class="ot"><div>Packed — working 50+ hours a week</div><div class="os">I need the absolute minimum time commitment</div></span><span class="oc"></span></button>
+      <button class="opt" onclick="pickSingle(this,'sched')"><span class="oi">💼</span><span class="ot"><div>Busy — standard 40-hour week</div><div class="os">Can squeeze in short sessions if well-planned</div></span><span class="oc"></span></button>
+      <button class="opt" onclick="pickSingle(this,'sched')"><span class="oi">⚖️</span><span class="ot"><div>Moderate — some free time most days</div><div class="os">Can handle consistent short sessions</div></span><span class="oc"></span></button>
+      <button class="opt" onclick="pickSingle(this,'sched')"><span class="oi">🌴</span><span class="ot"><div>Flexible — I can plan my own time</div><div class="os">Ready for a full structured program</div></span><span class="oc"></span></button>
+    </div>
+  </div>
+</div>
+
+<!-- ══ S18: TESTIMONIAL 1 (warmup) ══ -->
+<div class="screen" id="s-testimonial-1">
+  <div class="sh"><button class="bk-btn" onclick="goBack()">‹</button></div>
+  <div class="sb">
+    <p class="dsc" style="font-weight:700;color:var(--k)">One man's story to inspire your own</p>
+    <div class="tc">
+      <div class="ta">👨</div>
+      <div class="tn">James T., 44</div>
+      <div class="tm">Software Engineer, Chicago · Lost 22 lbs in 8 weeks</div>
+      <div class="tt">"I sit at a desk for 10 hours a day and always made excuses about not having time for the gym. PowerFit changed that. I do 15 minutes during lunch and 15 in the evening — that's it. I've lost 22 pounds and my back pain is basically gone."</div>
+      <div class="stars">★★★★★</div>
+    </div>
+    <div class="hbox">🔥 James burned an average of <strong>420 calories per day</strong> following his personalized PowerFit plan.</div>
+  </div>
+  <div class="sf"><button class="btn btn-dk" onclick="goNext()">That Could Be Me</button></div>
+</div>
+
+<!-- ══ S19: TYPICAL DAY (question) ══ -->
+<div class="screen" id="s-typical-day">
+  <div class="sh"><button class="bk-btn" onclick="goBack()">‹</button></div>
+  <div class="sb">
+    <h2 class="ttl">How would you describe your typical day?</h2>
+    <p class="dsc">This helps us calculate your baseline calorie burn.</p>
+    <div class="opts">
+      <button class="opt" onclick="pickSingle(this,'day')"><span class="oi">🪑</span><span class="ot"><div>Mostly seated</div><div class="os">Desk job, drive to work, minimal walking</div></span><span class="oc"></span></button>
+      <button class="opt" onclick="pickSingle(this,'day')"><span class="oi">🚶</span><span class="ot"><div>Some movement</div><div class="os">Mix of sitting and walking through the day</div></span><span class="oc"></span></button>
+      <button class="opt" onclick="pickSingle(this,'day')"><span class="oi">⚡</span><span class="ot"><div>Moderately active</div><div class="os">On my feet for part of the day</div></span><span class="oc"></span></button>
+      <button class="opt" onclick="pickSingle(this,'day')"><span class="oi">🏃</span><span class="ot"><div>Physically demanding</div><div class="os">Active job — manual work or lots of walking</div></span><span class="oc"></span></button>
+    </div>
+  </div>
+</div>
+
+<!-- ══ S20: ACTIVITY LEVEL (question) ══ -->
+<div class="screen" id="s-activity-level">
+  <div class="sh"><button class="bk-btn" onclick="goBack()">‹</button></div>
+  <div class="sb">
+    <h2 class="ttl">What's your current activity level outside of work?</h2>
+    <p class="dsc">Not counting work activity — just leisure and exercise time.</p>
+    <div class="opts">
+      <button class="opt" onclick="pickSingle(this,'act')"><span class="oi">🛋️</span><span class="ot">Sedentary — mostly rest in free time</span><span class="oc"></span></button>
+      <button class="opt" onclick="pickSingle(this,'act')"><span class="oi">🚶</span><span class="ot">Light — occasional walks or light activity</span><span class="oc"></span></button>
+      <button class="opt" onclick="pickSingle(this,'act')"><span class="oi">🚴</span><span class="ot">Moderate — exercise 1–2 times a week</span><span class="oc"></span></button>
+      <button class="opt" onclick="pickSingle(this,'act')"><span class="oi">🏋️</span><span class="ot">Active — exercise 3+ times a week</span><span class="oc"></span></button>
+    </div>
+  </div>
+</div>
+
+<!-- ══ S21: TESTIMONIAL 2 (warmup) ══ -->
+<div class="screen" id="s-testimonial-2">
+  <div class="sh"><button class="bk-btn" onclick="goBack()">‹</button></div>
+  <div class="sb">
+    <p class="dsc" style="font-weight:700;color:var(--k)">From exhausted to energized</p>
+    <div class="tc">
+      <div class="ta">🧔</div>
+      <div class="tn">Marcus R., 38</div>
+      <div class="tm">Project Manager, Austin · 14 lbs lost, energy doubled</div>
+      <div class="tt">"I was drinking 4 coffees a day just to stay awake. After 3 weeks on PowerFit, I dropped down to one. I have more energy than I did in my 20s. The seated workouts fit perfectly into my WFH schedule — I do them between video calls."</div>
+      <div class="stars">★★★★★</div>
+    </div>
+    <div style="display:flex;gap:10px;margin-top:4px">
+      <div class="stat-c" style="flex:1"><div class="stat-l">Energy gain</div><div class="stat-v" style="color:var(--p)">+87%</div></div>
+      <div class="stat-c" style="flex:1"><div class="stat-l">Coffee per day</div><div class="stat-v">4 → 1</div></div>
+    </div>
+  </div>
+  <div class="sf"><button class="btn btn-dk" onclick="goNext()">I Want More Energy</button></div>
+</div>
+
+<!-- ══ S22: ENERGY LEVEL (question) ══ -->
+<div class="screen" id="s-energy-level">
+  <div class="sh"><button class="bk-btn" onclick="goBack()">‹</button></div>
+  <div class="sb">
+    <h2 class="ttl">How are your energy levels throughout the day?</h2>
+    <p class="dsc">Your energy pattern affects how we schedule your sessions.</p>
+    <div class="scale-wrap">
+      <button class="sc-o" onclick="pickSingle(this,'energy')"><span class="sc-dot"></span><span class="sc-l">Constantly exhausted — hard to get through the day</span><span class="sc-e">😴</span></button>
+      <button class="sc-o" onclick="pickSingle(this,'energy')"><span class="sc-dot"></span><span class="sc-l">Crashes in the afternoon, sluggish by evening</span><span class="sc-e">😓</span></button>
+      <button class="sc-o" onclick="pickSingle(this,'energy')"><span class="sc-dot"></span><span class="sc-l">Decent most of the time, dips occasionally</span><span class="sc-e">😐</span></button>
+      <button class="sc-o" onclick="pickSingle(this,'energy')"><span class="sc-dot"></span><span class="sc-l">High energy — consistent throughout the day</span><span class="sc-e">⚡</span></button>
+    </div>
+  </div>
+</div>
+
+<!-- ══ S23: SLEEP (question) ══ -->
+<div class="screen" id="s-sleep">
+  <div class="sh"><button class="bk-btn" onclick="goBack()">‹</button></div>
+  <div class="sb">
+    <h2 class="ttl">How much sleep do you usually get?</h2>
+    <p class="dsc">Sleep directly affects fat loss, muscle recovery, and testosterone levels.</p>
+    <div class="opts">
+      <button class="opt" onclick="pickSingle(this,'sleep')"><span class="oi">😵</span><span class="ot">Less than 5 hours</span><span class="oc"></span></button>
+      <button class="opt" onclick="pickSingle(this,'sleep')"><span class="oi">😴</span><span class="ot">5 – 6 hours</span><span class="oc"></span></button>
+      <button class="opt" onclick="pickSingle(this,'sleep')"><span class="oi">😊</span><span class="ot">7 – 8 hours</span><span class="oc"></span></button>
+      <button class="opt" onclick="pickSingle(this,'sleep')"><span class="oi">😎</span><span class="ot">More than 8 hours</span><span class="oc"></span></button>
+    </div>
+  </div>
+</div>
+
+<!-- ══ S24: STRESS LEVEL (question) ══ -->
+<div class="screen" id="s-stress-level">
+  <div class="sh"><button class="bk-btn" onclick="goBack()">‹</button></div>
+  <div class="sb">
+    <h2 class="ttl-sm">How much do you agree?</h2>
+    <div class="hbox" style="font-size:17px;font-weight:700;margin-bottom:20px">"Work stress is a regular part of my life and affects my health."</div>
+    <div class="scale-wrap">
+      <button class="sc-o" onclick="pickSingle(this,'stress')"><span class="sc-dot"></span><span class="sc-l">Strongly agree — stress is overwhelming</span><span class="sc-e">😤</span></button>
+      <button class="sc-o" onclick="pickSingle(this,'stress')"><span class="sc-dot"></span><span class="sc-l">Agree — it's a real issue for me</span><span class="sc-e">😕</span></button>
+      <button class="sc-o" onclick="pickSingle(this,'stress')"><span class="sc-dot"></span><span class="sc-l">Somewhat — manageable but present</span><span class="sc-e">😐</span></button>
+      <button class="sc-o" onclick="pickSingle(this,'stress')"><span class="sc-dot"></span><span class="sc-l">Disagree — I manage stress well</span><span class="sc-e">😌</span></button>
+    </div>
+  </div>
+</div>
+
+<!-- ══ S25: FIT YOUR LIFE (warmup) ══ -->
+<div class="screen" id="s-fit-your-life">
+  <div class="sh"><button class="bk-btn" onclick="goBack()">‹</button></div>
+  <div class="hero-p" style="margin:-0px;border-radius:0">
+    <h2 style="font-size:26px;font-weight:900;color:#fff;margin-bottom:10px;line-height:1.2">Designed to fit around your life</h2>
+    <p style="color:rgba(255,255,255,.85);font-size:15px;line-height:1.6">PowerFit eliminates every excuse. No commute to the gym. No equipment to buy. No changing clothes.</p>
+  </div>
+  <div class="sb" style="padding-top:20px">
+    <div class="fi">
+      <div class="fi-item"><span class="fi-ic">☀️</span>Morning routine: 10 min before you open your laptop</div>
+      <div class="fi-item"><span class="fi-ic">🍽️</span>Lunch break: 15 min seated workout at your desk</div>
+      <div class="fi-item"><span class="fi-ic">🌙</span>Evening wind-down: 10 min to burn off the day's stress</div>
+      <div class="fi-item"><span class="fi-ic">📺</span>Watching TV: gentle movements while you relax</div>
+    </div>
+    <div class="hbox">⏱️ As little as <strong>20 minutes a day</strong> is enough to start seeing real change in 2–4 weeks.</div>
+  </div>
+  <div class="sf"><button class="btn btn-dk" onclick="goNext()">Perfect, Let's Continue</button></div>
+</div>
+
+<!-- ══ S26: YOUR DIET (question) ══ -->
+<div class="screen" id="s-your-diet">
+  <div class="sh"><button class="bk-btn" onclick="goBack()">‹</button></div>
+  <div class="sb">
+    <h2 class="ttl">How would you describe your diet?</h2>
+    <p class="dsc">Be honest — we'll factor this into your calorie and nutrition targets.</p>
+    <div class="opts">
+      <button class="opt" onclick="pickSingle(this,'diet')"><span class="oi">🥗</span><span class="ot"><div>Clean &amp; disciplined</div><div class="os">Mostly whole foods, limited junk</div></span><span class="oc"></span></button>
+      <button class="opt" onclick="pickSingle(this,'diet')"><span class="oi">🍽️</span><span class="ot"><div>Pretty decent</div><div class="os">Eat a bit of everything, not too much junk</div></span><span class="oc"></span></button>
+      <button class="opt" onclick="pickSingle(this,'diet')"><span class="oi">🍕</span><span class="ot"><div>Could be better</div><div class="os">Eat out often, some processed food</div></span><span class="oc"></span></button>
+      <button class="opt" onclick="pickSingle(this,'diet')"><span class="oi">🍔</span><span class="ot"><div>Mostly fast food or takeout</div><div class="os">Cook rarely, eat what's convenient</div></span><span class="oc"></span></button>
+    </div>
+  </div>
+</div>
+
+<!-- ══ S27: WATER (question) ══ -->
+<div class="screen" id="s-water">
+  <div class="sh"><button class="bk-btn" onclick="goBack()">‹</button></div>
+  <div class="sb">
+    <h2 class="ttl">How much water do you drink daily?</h2>
+    <p class="dsc">Hydration is critical for fat burning and muscle function.</p>
+    <div class="opts">
+      <button class="opt" onclick="pickSingle(this,'water')"><span class="oi">☕</span><span class="ot"><div>Mostly coffee or energy drinks</div><div class="os">Less than 1 liter of water</div></span><span class="oc"></span></button>
+      <button class="opt" onclick="pickSingle(this,'water')"><span class="oi">🥤</span><span class="ot"><div>About 1 – 2 liters</div><div class="os">Could drink more</div></span><span class="oc"></span></button>
+      <button class="opt" onclick="pickSingle(this,'water')"><span class="oi">💧</span><span class="ot"><div>2 – 3 liters</div><div class="os">Fairly well hydrated</div></span><span class="oc"></span></button>
+      <button class="opt" onclick="pickSingle(this,'water')"><span class="oi">🌊</span><span class="ot"><div>3+ liters</div><div class="os">Drink plenty of water throughout the day</div></span><span class="oc"></span></button>
+    </div>
+  </div>
+</div>
+
+<!-- ══ S28: FACTORS (question, multi-select) ══ -->
+<div class="screen" id="s-factors">
+  <div class="sh"><button class="bk-btn" onclick="goBack()">‹</button></div>
+  <div class="sb">
+    <h2 class="ttl">Have any of these affected your health recently?</h2>
+    <p class="dsc">Select all that apply — this shapes your wellness approach.</p>
+    <div class="chips">
+      <button class="chip" onclick="pickMulti(this)">💼 Work overload</button>
+      <button class="chip" onclick="pickMulti(this)">😴 Poor sleep</button>
+      <button class="chip" onclick="pickMulti(this)">🪑 Sedentary job</button>
+      <button class="chip" onclick="pickMulti(this)">👨‍👩‍👧 Family demands</button>
+      <button class="chip" onclick="pickMulti(this)">💰 Financial stress</button>
+      <button class="chip" onclick="pickMulti(this)">🦵 Injury / pain</button>
+      <button class="chip" onclick="pickMulti(this)">🍺 Too much alcohol</button>
+      <button class="chip" onclick="pickMulti(this)">✅ None of these</button>
+    </div>
+  </div>
+  <div class="sf"><button class="btn btn-dk" onclick="goNext()">Continue</button></div>
+</div>
+
+<!-- ══ S29: LASTING RESULTS (warmup) ══ -->
+<div class="screen" id="s-lasting-results">
+  <div class="sh"><button class="bk-btn" onclick="goBack()">‹</button></div>
+  <div class="sb">
+    <div style="font-size:48px;margin-bottom:16px">🏆</div>
+    <h2 class="ttl">We help you achieve lasting results</h2>
+    <p class="dsc">Not a crash diet. Not a temporary fix. A sustainable system that works for your life as a man.</p>
+    <div class="fi" style="margin-top:8px">
+      <div class="fi-item"><span class="fi-ic">✅</span>Lose the belly without starving</div>
+      <div class="fi-item"><span class="fi-ic">✅</span>Build visible muscle definition</div>
+      <div class="fi-item"><span class="fi-ic">✅</span>Restore your natural energy levels</div>
+      <div class="fi-item"><span class="fi-ic">✅</span>Improve posture and eliminate desk pain</div>
+      <div class="fi-item"><span class="fi-ic">✅</span>Look and feel your best — at any age</div>
+      <div class="fi-item"><span class="fi-ic">✅</span>Maintain results without obsessing over it</div>
+    </div>
+  </div>
+  <div class="sf"><button class="btn btn-dk" onclick="goNext()">I'm In</button></div>
+</div>
+
+<!-- ══ S30: MAIN REASON (question) ══ -->
+<div class="screen" id="s-main-reason">
+  <div class="sh"><button class="bk-btn" onclick="goBack()">‹</button></div>
+  <div class="sb">
+    <h2 class="ttl">What's your main motivation to get fit?</h2>
+    <p class="dsc">Knowing your "why" is the most powerful predictor of success.</p>
+    <div class="opts">
+      <button class="opt" onclick="pickSingle(this,'reason')"><span class="oi">🪞</span><span class="ot">Look better — feel confident in my body</span><span class="oc"></span></button>
+      <button class="opt" onclick="pickSingle(this,'reason')"><span class="oi">❤️</span><span class="ot">Improve my health — live longer, feel better</span><span class="oc"></span></button>
+      <button class="opt" onclick="pickSingle(this,'reason')"><span class="oi">⚡</span><span class="ot">More energy — perform better at work and home</span><span class="oc"></span></button>
+      <button class="opt" onclick="pickSingle(this,'reason')"><span class="oi">👨‍👧</span><span class="ot">Be a better role model for my family</span><span class="oc"></span></button>
+      <button class="opt" onclick="pickSingle(this,'reason')"><span class="oi">🔥</span><span class="ot">Challenge myself — prove I can do it</span><span class="oc"></span></button>
+    </div>
+  </div>
+</div>
+
+<!-- ══ S31: TIMES A WEEK (question) ══ -->
+<div class="screen" id="s-times-a-week">
+  <div class="sh"><button class="bk-btn" onclick="goBack()">‹</button></div>
+  <div class="sb">
+    <h2 class="ttl">How many times a week would you like to train?</h2>
+    <p class="dsc">Even 3 sessions per week produces strong results with PowerFit.</p>
+    <div class="opts">
+      <button class="opt" onclick="pickSingle(this,'freq')"><span class="oi">2️⃣</span><span class="ot"><div>2 times a week</div><div class="os">Light start, great for beginners</div></span><span class="oc"></span></button>
+      <button class="opt" onclick="pickSingle(this,'freq')"><span class="oi">3️⃣</span><span class="ot"><div>3 times a week</div><div class="os">Proven sweet spot for results</div></span><span class="oc"></span></button>
+      <button class="opt" onclick="pickSingle(this,'freq')"><span class="oi">4️⃣</span><span class="ot"><div>4 times a week</div><div class="os">Accelerated progress</div></span><span class="oc"></span></button>
+      <button class="opt" onclick="pickSingle(this,'freq')"><span class="oi">5️⃣</span><span class="ot"><div>5+ times a week</div><div class="os">Maximum results, high commitment</div></span><span class="oc"></span></button>
+    </div>
+  </div>
+</div>
+
+<!-- ══ S32: SESSION TIME (question) ══ -->
+<div class="screen" id="s-session-time">
+  <div class="sh"><button class="bk-btn" onclick="goBack()">‹</button></div>
+  <div class="sb">
+    <h2 class="ttl">What time works best for your sessions?</h2>
+    <p class="dsc">We'll send you reminders at your preferred time to keep you on track.</p>
+    <div class="opts">
+      <button class="opt" onclick="pickSingle(this,'time')"><span class="oi">🌅</span><span class="ot"><div>Early morning (6 – 9 AM)</div><div class="os">Start the day energized</div></span><span class="oc"></span></button>
+      <button class="opt" onclick="pickSingle(this,'time')"><span class="oi">☀️</span><span class="ot"><div>Lunch break (11 AM – 2 PM)</div><div class="os">Break up the workday</div></span><span class="oc"></span></button>
+      <button class="opt" onclick="pickSingle(this,'time')"><span class="oi">🌇</span><span class="ot"><div>After work (5 – 8 PM)</div><div class="os">Decompress from the day</div></span><span class="oc"></span></button>
+      <button class="opt" onclick="pickSingle(this,'time')"><span class="oi">🌙</span><span class="ot"><div>Evening (8 PM+)</div><div class="os">Wind down before bed</div></span><span class="oc"></span></button>
+    </div>
+  </div>
+</div>
+
+<!-- ══ S33: DURATION (question) ══ -->
+<div class="screen" id="s-duration">
+  <div class="sh"><button class="bk-btn" onclick="goBack()">‹</button></div>
+  <div class="sb">
+    <h2 class="ttl">How long should each session be?</h2>
+    <p class="dsc">All sessions are effective — shorter ones are more intense, longer ones are more comprehensive.</p>
+    <div class="opts">
+      <button class="opt" onclick="pickSingle(this,'dur')"><span class="oi">⚡</span><span class="ot"><div>10 minutes</div><div class="os">Quick and intense — perfect for busy days</div></span><span class="oc"></span></button>
+      <button class="opt" onclick="pickSingle(this,'dur')"><span class="oi">🔥</span><span class="ot"><div>15 minutes</div><div class="os">Optimal balance of time and results</div></span><span class="oc"></span></button>
+      <button class="opt" onclick="pickSingle(this,'dur')"><span class="oi">💪</span><span class="ot"><div>20 minutes</div><div class="os">Full workout — recommended for best results</div></span><span class="oc"></span></button>
+      <button class="opt" onclick="pickSingle(this,'dur')"><span class="oi">🏆</span><span class="ot"><div>30 minutes</div><div class="os">Maximum fat burn and strength building</div></span><span class="oc"></span></button>
+    </div>
+  </div>
+</div>
+
+<!-- ══ S34: HEIGHT (input) ══ -->
+<div class="screen" id="s-height">
+  <div class="sh"><button class="bk-btn" onclick="goBack()">‹</button></div>
+  <div class="sb">
+    <h2 class="ttl">How tall are you?</h2>
+    <p class="dsc">Used to calculate your BMI and optimal calorie targets.</p>
+    <div class="ut">
+      <button class="ub on" id="ht-cm" onclick="setHeightUnit('cm')">cm</button>
+      <button class="ub" id="ht-ft" onclick="setHeightUnit('ft')">ft / in</button>
+    </div>
+    <div id="height-cm-w">
+      <div class="num-w">
+        <button class="nm-btn" onclick="adjustNum('height-cm',-1)">−</button>
+        <div class="nm-d"><div class="nm-v" id="height-cm">178</div><div class="nm-u">cm</div></div>
+        <button class="nm-btn" onclick="adjustNum('height-cm',1)">+</button>
+      </div>
+    </div>
+    <div id="height-ft-w" style="display:none">
+      <div class="num-w">
+        <button class="nm-btn" onclick="adjustNum('height-ft',-1)">−</button>
+        <div class="nm-d"><div class="nm-v" id="height-ft">5</div><div class="nm-u">ft</div></div>
+        <button class="nm-btn" onclick="adjustNum('height-ft',1)">+</button>
+      </div>
+      <div class="num-w" style="margin-top:-12px">
+        <button class="nm-btn" onclick="adjustNum('height-in',-1)">−</button>
+        <div class="nm-d"><div class="nm-v" id="height-in">10</div><div class="nm-u">in</div></div>
+        <button class="nm-btn" onclick="adjustNum('height-in',1)">+</button>
+      </div>
+    </div>
+  </div>
+  <div class="sf"><button class="btn btn-dk" onclick="goNext()">Continue</button></div>
+</div>
+
+<!-- ══ S35: WEIGHT (input) ══ -->
+<div class="screen" id="s-weight">
+  <div class="sh"><button class="bk-btn" onclick="goBack()">‹</button></div>
+  <div class="sb">
+    <h2 class="ttl">Your current weight</h2>
+    <p class="dsc">This stays private and is used only to personalize your plan.</p>
+    <div class="ut">
+      <button class="ub on" id="wt-kg" onclick="setWeightUnit('kg')">kg</button>
+      <button class="ub" id="wt-lbs" onclick="setWeightUnit('lbs')">lbs</button>
+    </div>
+    <div class="num-w">
+      <button class="nm-btn" onclick="adjustNum('weight-val',-1)">−</button>
+      <div class="nm-d"><div class="nm-v" id="weight-val">88</div><div class="nm-u" id="weight-unit-lbl">kg</div></div>
+      <button class="nm-btn" onclick="adjustNum('weight-val',1)">+</button>
+    </div>
+    <p class="hint">Approximate is fine — you can update this later in the app.</p>
+  </div>
+  <div class="sf"><button class="btn btn-dk" onclick="goNext()">Continue</button></div>
+</div>
+
+<!-- ══ S36: WEIGHT GOAL (input) ══ -->
+<div class="screen" id="s-weight-goal">
+  <div class="sh"><button class="bk-btn" onclick="goBack()">‹</button></div>
+  <div class="sb">
+    <h2 class="ttl">Your goal weight</h2>
+    <p class="dsc">We'll use this to build your realistic timeline and weekly milestones.</p>
+    <div class="ut">
+      <button class="ub on" id="gw-kg" onclick="setGoalUnit('kg')">kg</button>
+      <button class="ub" id="gw-lbs" onclick="setGoalUnit('lbs')">lbs</button>
+    </div>
+    <div class="num-w">
+      <button class="nm-btn" onclick="adjustNum('goal-weight-val',-1)">−</button>
+      <div class="nm-d"><div class="nm-v" id="goal-weight-val">78</div><div class="nm-u" id="goal-weight-unit-lbl">kg</div></div>
+      <button class="nm-btn" onclick="adjustNum('goal-weight-val',1)">+</button>
+    </div>
+    <p class="hint">We'll build a realistic plan — extreme goals get adjusted to healthy timelines.</p>
+  </div>
+  <div class="sf"><button class="btn btn-dk" onclick="goNext()">Continue</button></div>
+</div>
+
+<!-- ══ S37: PERSONAL PROFILE (warmup) ══ -->
+<div class="screen" id="s-personal-profile">
+  <div class="sh"><button class="bk-btn" onclick="goBack()">‹</button></div>
+  <div class="sb">
+    <div class="res-tag">⚡ Almost there</div>
+    <h2 class="ttl">Your personal profile</h2>
+    <p class="dsc">Here's a summary of what your PowerFit plan will be built around.</p>
+    <div class="stat-grid">
+      <div class="stat-c"><div class="stat-l">Plan type</div><div class="stat-v" style="font-size:15px">Seated Cardio</div></div>
+      <div class="stat-c"><div class="stat-l">Intensity</div><div class="stat-v" style="font-size:15px">Progressive</div></div>
+      <div class="stat-c"><div class="stat-l">Sessions / week</div><div class="stat-v">3×</div></div>
+      <div class="stat-c"><div class="stat-l">Session length</div><div class="stat-v">15 min</div></div>
+    </div>
+    <div class="hbox">🎯 Based on your answers, we estimate you can reach your goal weight in <strong>8 – 12 weeks</strong> following the PowerFit plan consistently.</div>
+    <div class="fi" style="margin-top:8px">
+      <div class="fi-item"><span class="fi-ic">🔥</span>Avg calorie burn: 320–480 kcal/session</div>
+      <div class="fi-item"><span class="fi-ic">📈</span>Expected results visible by: Week 3–4</div>
+      <div class="fi-item"><span class="fi-ic">💪</span>Core strength increase: 40% in 6 weeks</div>
+    </div>
+  </div>
+  <div class="sf"><button class="btn btn-dk" onclick="goNext()">Build My Plan</button></div>
+</div>
+
+<!-- ══ S38: PREPARING PLAN (loading) ══ -->
+<div class="screen" id="s-preparing-plan">
+  <div class="sb" style="justify-content:center;padding-top:48px">
+    <div style="text-align:center;margin-bottom:36px">
+      <div style="font-size:56px;margin-bottom:16px">⚙️</div>
+      <h2 class="ttl" style="text-align:center">Building your personalized plan</h2>
+      <p class="dsc" style="text-align:center">Analyzing your profile and creating the perfect program...</p>
+    </div>
+    <div class="ps" id="plan-steps">
+      <div class="psi"><div class="psd dn" id="ps1"></div><span class="psl dn" id="psl1">Analyzing your body profile</span></div>
+      <div class="psi"><div class="psd" id="ps2"></div><span class="psl" id="psl2">Calibrating exercise intensity</span></div>
+      <div class="psi"><div class="psd" id="ps3"></div><span class="psl" id="psl3">Setting your calorie targets</span></div>
+      <div class="psi"><div class="psd" id="ps4"></div><span class="psl" id="psl4">Scheduling your weekly sessions</span></div>
+      <div class="psi"><div class="psd" id="ps5"></div><span class="psl" id="psl5">Personalizing your nutrition guide</span></div>
+      <div class="psi"><div class="psd" id="ps6"></div><span class="psl" id="psl6">Finalizing your PowerFit plan</span></div>
+    </div>
+    <div style="background:var(--bg);border-radius:var(--r);height:8px;overflow:hidden;margin-top:8px">
+      <div id="loading-bar" style="height:100%;background:var(--p);border-radius:var(--r);width:0%;transition:width .5s ease"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ S39: RESULT (warmup/results) ══ -->
+<div class="screen" id="s-result">
+  <div class="sh"><button class="bk-btn" onclick="goBack()" style="visibility:hidden">‹</button></div>
+  <div class="sb">
+    <div class="res-tag">🎉 Your plan is ready</div>
+    <h2 class="ttl">Here's what PowerFit<br>will do for you</h2>
+    <p class="dsc">Based on your profile, here's your personalized 12-week transformation forecast.</p>
+    <div class="chart-w">
+      <div class="chart-label">Projected weight loss</div>
+      <div class="chart-value" id="result-loss">−10 kg by Week 12</div>
+      <div class="chart-bars" id="result-bars">
+        <div class="cb now" style="height:90%"></div>
+        <div class="cb now" style="height:82%"></div>
+        <div class="cb now" style="height:74%"></div>
+        <div class="cb goal" style="height:65%"></div>
+        <div class="cb goal" style="height:57%"></div>
+        <div class="cb goal" style="height:49%"></div>
+        <div class="cb goal" style="height:40%"></div>
+        <div class="cb goal" style="height:32%"></div>
+      </div>
+      <div class="chart-lbs">
+        <div class="clb">Now</div><div class="clb">W2</div><div class="clb">W4</div><div class="clb">W6</div><div class="clb">W8</div><div class="clb">W10</div><div class="clb">W11</div><div class="clb">W12</div>
+      </div>
+    </div>
+    <div class="stat-grid">
+      <div class="stat-c"><div class="stat-l">Energy boost</div><div class="stat-v" style="color:var(--p)">+85%</div></div>
+      <div class="stat-c"><div class="stat-l">Core strength</div><div class="stat-v" style="color:var(--p)">+40%</div></div>
+      <div class="stat-c"><div class="stat-l">Back pain relief</div><div class="stat-v" style="color:var(--gr)">92%</div></div>
+      <div class="stat-c"><div class="stat-l">Satisfaction rate</div><div class="stat-v" style="color:var(--gr)">96%</div></div>
+    </div>
+    <p class="hint">* Results based on men with a similar profile who followed the plan consistently.</p>
+  </div>
+  <div class="sf"><button class="btn btn-dk" onclick="goNext()">Get My Plan Now</button></div>
+</div>
+
+<!-- ══ S40: EMAIL COLLECTION (input) ══ -->
+<div class="screen" id="s-email-collection">
+  <div class="sh"><button class="bk-btn" onclick="goBack()">‹</button></div>
+  <div class="sb">
+    <div style="font-size:48px;margin-bottom:16px;text-align:center">📬</div>
+    <h2 class="ttl" style="text-align:center">Enter your email</h2>
+    <p class="dsc" style="text-align:center">To receive your personalized PowerFit plan and get started today.</p>
+    <input class="em-in" id="email-input" type="email" placeholder="your@email.com" style="margin-bottom:12px">
+    <div id="email-err" style="color:var(--rd);font-size:13px;display:none;margin-bottom:8px">Please enter a valid email address.</div>
+    <div class="fi" style="margin-top:16px">
+      <div class="fi-item" style="font-size:14px"><span class="fi-ic" style="font-size:16px">🔒</span>Your data is 100% private and secure</div>
+      <div class="fi-item" style="font-size:14px"><span class="fi-ic" style="font-size:16px">📵</span>No spam, ever. Unsubscribe anytime.</div>
+      <div class="fi-item" style="font-size:14px"><span class="fi-ic" style="font-size:16px">🎁</span>Includes free Nutrition Guide for Men</div>
+    </div>
+  </div>
+  <div class="sf"><button class="btn btn-dk" onclick="submitEmail()">Get My Plan →</button></div>
+</div>
+
+<!-- ══ S41: PLAN IS READY (warmup) ══ -->
+<div class="screen" id="s-plan-is-ready">
+  <div class="hero-dk2" style="text-align:center;padding-top:60px">
+    <div style="font-size:64px;margin-bottom:16px">🎯</div>
+    <div class="logo" style="margin-bottom:8px;justify-content:center;display:flex">Power<span>Fit</span></div>
+    <h2 style="font-size:28px;font-weight:900;color:#fff;margin-bottom:10px">Your plan is ready!</h2>
+    <p style="color:rgba(255,255,255,.75);font-size:15px;line-height:1.6">A personalized seated fitness program built specifically for your body, schedule, and goals.</p>
+  </div>
+  <div class="sb" style="padding-top:24px">
+    <ul class="cl" style="margin-bottom:20px">
+      <li>6-week progressive training plan, fully seated</li>
+      <li>Daily 10–30 min sessions tailored to your schedule</li>
+      <li>Nutrition guide optimized for male fat loss</li>
+      <li>Weekly progress check-ins and plan adjustments</li>
+      <li>Access to the full PowerFit exercise video library</li>
+    </ul>
+    <div class="hbox">🔥 Men who start their plan within 24 hours are <strong>3x more likely</strong> to reach their goal weight.</div>
+  </div>
+  <div class="sf"><button class="btn btn-p" onclick="goNext()">Choose My Plan →</button></div>
+</div>
+
+<!-- ══ S42: SELECT PLAN (PAYWALL) ══ -->
+<div class="screen" id="s-select-plan">
+  <div style="background:linear-gradient(160deg,#0f1117,#1a1f35);padding:36px var(--pad) 28px;padding-top:calc(36px + env(safe-area-inset-top,0px));text-align:center">
+    <div style="font-size:14px;font-weight:700;color:var(--p);letter-spacing:.5px;margin-bottom:8px;text-transform:uppercase">Your personalized plan is ready</div>
+    <h2 style="font-size:26px;font-weight:900;color:#fff;line-height:1.2;margin-bottom:8px">Choose your<br>PowerFit plan</h2>
+    <p style="font-size:14px;color:rgba(255,255,255,.65);line-height:1.5">Start today. Cancel anytime. 7-day money-back guarantee.</p>
+  </div>
+
+  <div style="flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:20px var(--pad) 0">
+
+    <!-- Plan options -->
+    <div class="plan-c" id="plan-1m" onclick="selectPlan('1m')">
+      <div class="plan-r"></div>
+      <div class="plan-i">
+        <div class="plan-n">1 Month</div>
+        <div class="plan-p">Billed once</div>
+      </div>
+      <div class="plan-px">
+        <div class="plan-pd">$1.33 / day</div>
+        <div class="plan-t">$39.99</div>
+      </div>
+    </div>
+
+    <div class="plan-c sel" id="plan-3m" onclick="selectPlan('3m')">
+      <div class="plan-b">MOST POPULAR</div>
+      <div class="plan-r"></div>
+      <div class="plan-i">
+        <div class="plan-n">3 Months</div>
+        <div class="plan-p">Best value for results</div>
+      </div>
+      <div class="plan-px">
+        <div class="plan-pd">$0.67 / day</div>
+        <div class="plan-t">$59.99</div>
+        <div class="plan-o">$119.97</div>
+      </div>
+    </div>
+
+    <div class="plan-c" id="plan-6m" onclick="selectPlan('6m')">
+      <div class="plan-r"></div>
+      <div class="plan-i">
+        <div class="plan-n">6 Months</div>
+        <div class="plan-p">Maximum transformation</div>
+      </div>
+      <div class="plan-px">
+        <div class="plan-pd">$0.44 / day</div>
+        <div class="plan-t">$79.99</div>
+        <div class="plan-o">$239.94</div>
+      </div>
+    </div>
+
+    <!-- Guarantee -->
+    <div class="gb2">
+      <div class="gb2-i">🛡️</div>
+      <div>
+        <div class="gb2-n">7-Day Money-Back Guarantee</div>
+        <div class="gb2-t">Not seeing results? Get a full refund within 7 days, no questions asked.</div>
+      </div>
+    </div>
+
+    <!-- Features -->
+    <div class="hl"></div>
+    <p style="font-size:14px;font-weight:700;color:var(--k);margin-bottom:12px">Everything included:</p>
+    <div class="fi" style="margin-bottom:16px">
+      <div class="fi-item"><span class="fi-ic">🪑</span>Full seated cardio &amp; strength program</div>
+      <div class="fi-item"><span class="fi-ic">📱</span>Mobile app with HD workout videos</div>
+      <div class="fi-item"><span class="fi-ic">🥗</span>Men's nutrition guide + meal ideas</div>
+      <div class="fi-item"><span class="fi-ic">📊</span>Weekly progress tracking &amp; adjustments</div>
+      <div class="fi-item"><span class="fi-ic">👨‍💻</span>24/7 expert support via chat</div>
+      <div class="fi-item"><span class="fi-ic">🔁</span>New workouts added monthly</div>
+    </div>
+
+    <!-- Mini testimonial -->
+    <div class="hl"></div>
+    <div style="display:flex;gap:10px;align-items:flex-start;margin:16px 0">
+      <div style="width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,var(--p),#667eea);display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0">👨</div>
+      <div>
+        <div style="font-size:14px;font-weight:700;color:var(--k)">Daniel M., 47</div>
+        <div style="font-size:14px;color:var(--gt);font-style:italic;line-height:1.5;margin-top:2px">"Best $60 I've ever spent. Lost 18 lbs and my doctor took me off blood pressure meds after 10 weeks."</div>
+        <div style="color:#ffc837;font-size:14px;margin-top:4px">★★★★★</div>
+      </div>
+    </div>
+
+    <!-- FAQ section -->
+    <div class="hl"></div>
+    <div style="margin-bottom:16px">
+      <div style="font-size:14px;font-weight:700;color:var(--k);margin-bottom:6px">Can I cancel anytime?</div>
+      <div style="font-size:13px;color:var(--gt);line-height:1.5">Yes. Cancel anytime from your account settings with one tap. No hidden fees or cancellation charges.</div>
+    </div>
+    <div style="margin-bottom:16px">
+      <div style="font-size:14px;font-weight:700;color:var(--k);margin-bottom:6px">Do I need any equipment?</div>
+      <div style="font-size:13px;color:var(--gt);line-height:1.5">Just a chair. Optional resistance bands are recommended for advanced levels, but never required.</div>
+    </div>
+    <div style="margin-bottom:16px">
+      <div style="font-size:14px;font-weight:700;color:var(--k);margin-bottom:6px">How quickly will I see results?</div>
+      <div style="font-size:13px;color:var(--gt);line-height:1.5">Most men report improved energy within 1 week and visible body changes within 3–4 weeks when following the plan 3× per week.</div>
+    </div>
+    <div style="height:140px"></div>
+  </div>
+
+  <!-- Sticky CTA -->
+  <div style="position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:var(--mw);background:#fff;padding:12px var(--pad) calc(16px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--gb);z-index:100">
+    <button class="btn btn-p" onclick="startPlan()" style="font-size:18px;margin-bottom:8px">Start My Plan Today →</button>
+    <p class="lt" style="margin:0">By continuing you agree to our <u>Terms</u> &amp; <u>Privacy Policy</u>. Subscriptions renew automatically. Cancel anytime.</p>
+  </div>
+</div>
+
+<!-- ══ SUCCESS (end state) ══ -->
+<div class="screen" id="s-success">
+  <div class="sb" style="justify-content:center;text-align:center">
+    <div style="font-size:80px;margin-bottom:24px">🎉</div>
+    <h2 class="ttl" style="text-align:center;font-size:30px">Welcome to PowerFit!</h2>
+    <p class="dsc" style="text-align:center;font-size:16px">Your plan is being sent to your email. Check your inbox to get started!</p>
+    <div class="hbox" style="text-align:left;margin-top:8px">🚀 Your first session is just 10 minutes. Do it today — the best time to start is now.</div>
+  </div>
+</div>
+
+</div><!-- end #app -->
+
+<script>
+const ORDER = [
+  'welcome','solution','social-proof','age-group','physical-build',
+  'body-goal','target-zone','feel-stronger','best-shape','weight-fluctuations',
+  'small-steps','fitness-experience','no-gym','discomfort','injuries',
+  'body-signals','schedule','testimonial-1','typical-day','activity-level',
+  'testimonial-2','energy-level','sleep','stress-level','fit-your-life',
+  'your-diet','water','factors','lasting-results','main-reason',
+  'times-a-week','session-time','duration','height','weight',
+  'weight-goal','personal-profile','preparing-plan','result',
+  'email-collection','plan-is-ready','select-plan','success'
+];
+
+const WARMUPS = new Set([
+  'welcome','solution','social-proof','feel-stronger','small-steps',
+  'no-gym','body-signals','testimonial-1','testimonial-2','fit-your-life',
+  'lasting-results','personal-profile','preparing-plan','result',
+  'plan-is-ready','select-plan','success'
+]);
+
+let cur = 0;
+let goingBack = false;
+
+function getEl(id){ return document.getElementById('s-' + id); }
+
+function navigate(idx){
+  const prev = getEl(ORDER[cur]);
+  const next = getEl(ORDER[idx]);
+  if(!next) return;
+  prev.classList.remove('active','bk');
+  goingBack = idx < cur;
+  if(goingBack) next.classList.add('bk'); else next.classList.remove('bk');
+  next.classList.add('active');
+  cur = idx;
+  updateProgress();
+  window.scrollTo(0,0);
+}
+
+function goNext(){ if(cur < ORDER.length - 1) navigate(cur + 1); }
+function goBack(){ if(cur > 0) navigate(cur - 1); }
+
+function updateProgress(){
+  const questionIds = ORDER.filter(id => !WARMUPS.has(id));
+  const done = ORDER.slice(0, cur).filter(id => !WARMUPS.has(id)).length;
+  const total = questionIds.length;
+  const pct = total > 0 ? Math.round((done / total) * 100) : 0;
+  document.getElementById('pb').style.width = Math.max(1, Math.min(100, pct)) + '%';
+}
+
+function pickSingle(el, group){
+  const container = el.closest('.opts,.scale-wrap,.body-types');
+  if(container){
+    container.querySelectorAll('.opt,.sc-o,.body-type-card').forEach(o => {
+      o.classList.remove('sel');
+      const oc = o.querySelector('.oc');
+      if(oc) oc.textContent = '';
+    });
+  }
+  el.classList.add('sel');
+  const oc = el.querySelector('.oc');
+  if(oc) oc.textContent = '✓';
+  setTimeout(goNext, 380);
+}
+
+function pickMulti(el){
+  el.classList.toggle('sel');
+}
+
+// Height unit toggle
+let htUnit = 'cm';
+function setHeightUnit(u){
+  htUnit = u;
+  document.getElementById('ht-cm').className = 'ub' + (u==='cm'?' on':'');
+  document.getElementById('ht-ft').className = 'ub' + (u==='ft'?' on':'');
+  document.getElementById('height-cm-w').style.display = u==='cm'?'':'none';
+  document.getElementById('height-ft-w').style.display = u==='ft'?'':'none';
+}
+
+let wtUnit = 'kg';
+function setWeightUnit(u){
+  wtUnit = u;
+  document.getElementById('wt-kg').className = 'ub' + (u==='kg'?' on':'');
+  document.getElementById('wt-lbs').className = 'ub' + (u==='lbs'?' on':'');
+  document.getElementById('weight-unit-lbl').textContent = u;
+  const v = document.getElementById('weight-val');
+  if(u==='lbs' && parseInt(v.textContent) < 150) v.textContent = Math.round(parseInt(v.textContent)*2.205);
+  if(u==='kg' && parseInt(v.textContent) > 150) v.textContent = Math.round(parseInt(v.textContent)/2.205);
+}
+
+let gwUnit = 'kg';
+function setGoalUnit(u){
+  gwUnit = u;
+  document.getElementById('gw-kg').className = 'ub' + (u==='kg'?' on':'');
+  document.getElementById('gw-lbs').className = 'ub' + (u==='lbs'?' on':'');
+  document.getElementById('goal-weight-unit-lbl').textContent = u;
+  const v = document.getElementById('goal-weight-val');
+  if(u==='lbs' && parseInt(v.textContent) < 140) v.textContent = Math.round(parseInt(v.textContent)*2.205);
+  if(u==='kg' && parseInt(v.textContent) > 140) v.textContent = Math.round(parseInt(v.textContent)/2.205);
+}
+
+const NUM_BOUNDS = {
+  'height-cm':[140,220],'height-ft':[3,7],'height-in':[0,11],
+  'weight-val':[40,200],'goal-weight-val':[40,200]
+};
+
+function adjustNum(id, delta){
+  const el = document.getElementById(id);
+  if(!el) return;
+  let v = parseInt(el.textContent) + delta;
+  const b = NUM_BOUNDS[id] || [0,999];
+  v = Math.max(b[0], Math.min(b[1], v));
+  el.textContent = v;
+}
+
+// Loading screen animation
+function runLoadingAnim(){
+  const steps = [1,2,3,4,5,6];
+  const delays = [400, 900, 1500, 2100, 2700, 3300];
+  const bar = document.getElementById('loading-bar');
+  steps.forEach((n,i) => {
+    setTimeout(() => {
+      if(i > 0){
+        const prev = document.getElementById('ps'+n);
+        const prevL = document.getElementById('psl'+n);
+        if(prev){ prev.className='psd dn'; }
+        if(prevL){ prevL.className='psl dn'; }
+      }
+      const dot = document.getElementById('ps'+(n+1 <= 6 ? n+1 : n));
+      const lbl = document.getElementById('psl'+(n+1 <= 6 ? n+1 : n));
+      if(i < 5 && dot) dot.className='psd ac';
+      if(bar) bar.style.width = Math.round(((i+1)/6)*100)+'%';
+    }, delays[i]);
+  });
+  setTimeout(() => {
+    if(bar) bar.style.width='100%';
+    const ps6 = document.getElementById('ps6');
+    const psl6 = document.getElementById('psl6');
+    if(ps6) ps6.className='psd dn';
+    if(psl6) psl6.className='psl dn';
+    setTimeout(goNext, 600);
+  }, 3900);
+}
+
+// Observe when preparing-plan screen becomes active
+const prepScreen = document.getElementById('s-preparing-plan');
+let loadingStarted = false;
+const obs = new MutationObserver(() => {
+  if(prepScreen.classList.contains('active') && !loadingStarted){
+    loadingStarted = true;
+    // Reset loading state
+    for(let i=1;i<=6;i++){
+      const d=document.getElementById('ps'+i);
+      const l=document.getElementById('psl'+i);
+      if(d) d.className = i===1?'psd ac':'psd';
+      if(l) l.className = i===1?'psl ac':'psl';
+    }
+    document.getElementById('loading-bar').style.width='0%';
+    setTimeout(runLoadingAnim, 300);
+  }
+  if(!prepScreen.classList.contains('active')) loadingStarted = false;
+});
+obs.observe(prepScreen, {attributes:true, attributeFilter:['class']});
+
+// Email validation
+function submitEmail(){
+  const inp = document.getElementById('email-input');
+  const err = document.getElementById('email-err');
+  const val = inp.value.trim();
+  if(!val || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val)){
+    err.style.display = 'block';
+    inp.style.borderColor = 'var(--rd)';
+    return;
+  }
+  err.style.display = 'none';
+  inp.style.borderColor = 'var(--p)';
+  goNext();
+}
+
+// Paywall plan selection
+function selectPlan(id){
+  ['1m','3m','6m'].forEach(p => {
+    document.getElementById('plan-'+p).classList.remove('sel');
+  });
+  document.getElementById('plan-'+id).classList.add('sel');
+}
+
+function startPlan(){ navigate(ORDER.indexOf('success')); }
+
+// Initialize
+updateProgress();
+</script>
+</body>
+</html>
